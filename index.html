@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>استبيان الفريق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6fa,#0b1020);--card:light-dark(#fff,#131a2e);--ink:light-dark(#0d1d49,#e9ebf4);--mute:light-dark(#5d6680,#a6acc2);--faint:light-dark(#8f96ab,#727a96);--line:light-dark(#e3e4ee,#262e4a);--soft:light-dark(#f1f1f8,#1b2240);--acc:#763dbb;--accS:light-dark(#f1e9fa,#2b1f48);--accT:light-dark(#5d2a9e,#c9a6f2);--ok:#12a36b;--warn:#e07b2e;--band:light-dark(#0d1d49,#060a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+.lt{display:block}.dk{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lt{display:none}:root:not([data-theme=light]) .dk{display:block}}
+:root[data-theme=dark] .lt{display:none}:root[data-theme=dark] .dk{display:block}
+header{background:var(--band);color:#fff;padding:28px 16px 64px}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top img{width:96px;height:auto}
+.top .wl{display:block}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.1;margin:22px 0 8px;font-weight:700}
+.sub{margin:0;color:#c8cde0;font-size:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta span{background:rgba(255,255,255,.1);border-radius:99px;padding:4px 12px;font-size:13px}
+.tabs[hidden]{display:none}.tabs{display:flex;gap:4px;background:rgba(255,255,255,.1);border-radius:12px;padding:4px}
+.tabs button{border:0;background:none;color:#c8cde0;border-radius:9px;padding:6px 14px;font-weight:600;font-size:14px;min-height:36px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff;color:#0d1d49}
+main{margin-top:-40px;padding:0 16px 80px}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 20px rgba(13,29,73,.08);margin-bottom:14px}
+.bar small{white-space:nowrap;color:var(--mute);font-size:13px;font-weight:600}
+.trk{flex:1;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.trk i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .25s}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:12px}
+.q h2{font-size:18px;line-height:1.45;margin:0 0 4px;display:flex;gap:10px;align-items:baseline}
+.q h2 b{flex:none;width:28px;height:28px;border-radius:9px;background:var(--accS);color:var(--accT);display:grid;place-items:center;font-size:14px}
+.q .hint{margin:0 38px 14px 0;color:var(--mute);font-size:14px}
+.q.done h2 b{background:var(--ok);color:#fff}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-inline-start:38px}
+.opt{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:9px 16px;min-height:44px;font-size:15px;font-weight:500;cursor:pointer;text-align:start}
+.opt:hover{border-color:var(--acc)}
+.opt[aria-checked=true]{border-color:var(--acc);background:var(--accS);color:var(--accT);font-weight:600}
+.opt.ck{display:flex;align-items:center;gap:10px}.opt.ck i{flex:none;width:20px;height:20px;border-radius:6px;border:2px solid var(--faint);display:grid;place-items:center}.opt.ck[aria-checked=true] i{background:var(--acc);border-color:var(--acc)}.opt.ck[aria-checked=true] i::after{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
+.opts.col{flex-direction:column}.opts.col .opt{width:100%}
+.mx{margin-inline-start:38px;display:flex;flex-direction:column}
+.mr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.mr:first-child{border-top:0;padding-top:4px}
+.mr p{margin:0;font-size:15px}
+.seg{display:flex;gap:4px;background:var(--soft);border-radius:11px;padding:3px}
+.seg button{border:0;background:none;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600;color:var(--mute);min-height:38px;white-space:nowrap;cursor:pointer}
+.seg button[aria-checked=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(13,29,73,.15)}
+.seg button[aria-checked=true][data-v="0"]{background:#e5383b;color:#fff}
+.seg button[aria-checked=true][data-v="1"]{background:var(--warn);color:#fff}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;font-size:16px;min-height:110px;resize:vertical;outline:0}
+textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 20%,transparent)}
+.ta{margin-inline-start:38px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.send{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:18px}
+.btn{border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;font-size:17px;min-height:54px;padding:0 24px;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.g{background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-size:15px;min-height:44px}
+.note{font-size:13px;color:var(--mute);margin:0;text-align:center}
+.thanks{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:36px 24px;text-align:center}
+.thanks .ic{width:64px;height:64px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:0 auto 14px}
+.emo{font-size:64px;line-height:1;margin-bottom:12px}
+.thanks h2{margin:0 0 6px;font-size:24px}.thanks p{margin:0 0 20px;color:var(--mute)}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 20px;text-align:center;color:var(--mute)}
+/* results */
+.filt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.filt button{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px;min-height:40px;cursor:pointer;color:var(--mute)}
+.filt button[aria-pressed=true]{border-color:var(--acc);background:var(--accS);color:var(--accT)}
+.filt em{font-style:normal;opacity:.7;margin-inline-start:4px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font-size:34px;line-height:1.1}.kpi small{color:var(--mute);font-size:13px}
+.r{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:12px}
+.r h3{margin:0 0 4px;font-size:17px}.r .hint{margin:0 0 14px;color:var(--mute);font-size:13.5px}
+.row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 52px;gap:12px;align-items:center;padding:7px 0;font-size:14.5px}
+.row .tr{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;display:flex}
+.row .tr i{display:block;height:100%}
+.row b{text-align:end;font-size:15px}
+.row.hi b{color:#e5383b}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--mute);margin:-6px 0 8px}
+.lg span{display:flex;align-items:center;gap:6px}.lg i{width:10px;height:10px;border-radius:3px;display:block}
+.quotes{display:flex;flex-direction:column;gap:8px}
+.quotes p{margin:0;background:var(--soft);border-radius:12px;padding:10px 14px;font-size:15px}
+.quotes small{display:block;color:var(--faint);font-size:12px;margin-top:2px}
+.copy{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-bottom:12px}
+@media(max-width:600px){header{padding:20px 16px 56px}.mr{grid-template-columns:minmax(0,1fr)}.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.seg button{white-space:normal;padding:6px 4px;line-height:1.25}.q{padding:16px}.opts,.mx,.ta{margin-inline-start:0}.q .hint{margin-inline-start:0}.row{grid-template-columns:minmax(0,1fr) 46px;row-gap:4px}.row .tr{grid-column:1/-1;grid-row:2}.kpi b{font-size:26px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><span class="wl"><img class="lt" src="logo-dark.png" alt="elm"><img class="dk" src="logo-dark.png" alt=""></span></div>
+  <h1>نظام إدارة الفريق <span dir="ltr">(TRP)</span></h1>
+ </div>
+</header>
+<main class="wrap">
+ <div id="view"><div class="msg">جاري التحميل…</div></div>
+</main>
+<script>
+{
+const URL_SHEET='https://script.google.com/macros/s/AKfycbyZ3XC63pVj1NZglG6H86ZmPFsYGeAz2gzneUeRlO5db50SE4mrvclTP6EVnustTivbNw/exec';
+const KEY='trp-survey-done';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FEAT=['كلندر يوضح مين في إجازة','أطلب إجازة من السيستم والمدير يوافق أو يرفض','تنبيه لو اتنين من نفس المشروع طالبين إجازة في نفس الوقت','أسجل ساعات الأوفرتايم بتاعتي، وأعرف إجمالي ساعاتي في الشهر','المدير يشوف المشاريع ومين شغال على إيه','أكتب تاسكاتي وأحدّثها كل أسبوع عشان المدير يتابعها','تصدير لإكسل أو PDF','تنبيه على الإيميل لما حاجة تتغير','يشتغل كويس على الموبايل'];
+const SELF=['أيوه، بنفسي كل أسبوع','لو حد فكّرني','لأ، خلي حد واحد يسجل للكل'];
+const EDIT=['كل واحد على حاجته بس','المدير والمسؤول بس'];
+const Q=[
+ {k:'prob',t:'إيه أكتر مشكلة بتواجهك دلوقتي في متابعة الإجازات أو المشاريع أو الأوفرتايم؟',h:'اكتب بكلامك، حتى لو حاجة صغيرة.',open:true,req:true,ph:'مثلاً: بعرف متأخر إن زميلي واخد إجازة…'},
+ {k:'feat',t:'اختار الحاجات اللي تحب تكون في السيستم',h:'تقدر تختار أكتر من واحدة.',o:FEAT,multi:true,col:true},
+ {k:'miss',t:'في حاجة تانية مش في القايمة نفسك تكون موجودة؟',h:'اختياري.',open:true,ph:'اكتب هنا…'},
+ {k:'self',t:'لو السيستم موجود، هتسجل فيه بنفسك؟',o:SELF},
+ {k:'edit',t:'مين المفروض يقدر يعدّل؟',o:EDIT},
+ {k:'worry',t:'في حاجة مش عايزها تكون في السيستم؟',h:'اختياري. مثلاً: التسجيل في مكانين، أو إن الكل شايف كل حاجة.',open:true,ph:'اكتب هنا…'}
+];
+let A={feat:[]};
+const done=q=>q.open?!!(A[q.k]||'').trim():q.multi?(A.feat||[]).length>0:A[q.k]!=null;
+const req=Q.filter(q=>!q.open||q.req);
+const reqN=()=>req.map(q=>Q.indexOf(q)+1).join('، ');
+function qBody(q){
+ if(q.open)return `<div class="ta"><textarea data-t="${q.k}" dir="auto" maxlength="600" placeholder="${esc(q.ph)}">${esc(A[q.k]||'')}</textarea></div>`;
+ if(q.multi)return `<div class="opts col" role="group" aria-label="${esc(q.t)}">${q.o.map((o,i)=>`<button type="button" class="opt ck" role="checkbox" data-m="${i}" aria-checked="${(A.feat||[]).includes(i)}"><i></i>${esc(o)}</button>`).join('')}</div>`;
+ return `<div class="opts${q.col?' col':''}" role="radiogroup" aria-label="${esc(q.t)}">${q.o.map((o,i)=>`<button type="button" class="opt" role="radio" data-v="${i}" aria-checked="${A[q.k]===i}">${esc(o)}</button>`).join('')}</div>`;
+}
+function renderForm(){
+ const n=Q.filter(done).length;
+ $('view').innerHTML=`<div class="bar"><small id="pc">${n} من ${Q.length}</small><div class="trk"><i id="pb" style="width:${n/Q.length*100}%"></i></div></div>
+ ${Q.map((q,i)=>`<section class="q${done(q)?' done':''}" data-q="${q.k}"><h2><b>${i+1}</b><span>${esc(q.t)}</span></h2>${q.h?`<p class="hint">${esc(q.h)}</p>`:'<div style="height:10px"></div>'}<div class="qb">${qBody(q)}</div></section>`).join('')}
+ <div class="send"><button class="btn" id="go" ${req.every(done)?'':'disabled'}>حفظ إجاباتي</button>
+ <p class="note" id="nt"></p>
+ <p class="note">الاستبيان مش بيسأل عن اسمك، ومش بيسجل أي حاجة عنك غير إجاباتك.</p></div>`;
+ upd();
+}
+function upd(){
+ const n=Q.filter(done).length;$('pc').textContent=n+' من '+Q.length;$('pb').style.width=n/Q.length*100+'%';
+ document.querySelectorAll('.q').forEach(s=>s.classList.toggle('done',done(Q.find(q=>q.k===s.dataset.q))));
+ const ok=req.every(done);$('go').disabled=!ok;$('nt').textContent=ok?'كده تمام، دوس حفظ إجاباتي.':'جاوب على الأسئلة '+reqN()+' عشان تقدر تحفظ.';
+}
+function renderThanks(){
+ $('view').innerHTML=`<div class="thanks"><div class="emo" aria-hidden="true">🎉</div><h2 style="margin:0">شكراً ليك</h2></div>`;
+}
+let sent=false;try{sent=localStorage.getItem(KEY)==='1'}catch(e){}
+function render(){sent?renderThanks():renderForm()}
+$('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.m!=null){const i=+b.dataset.m,f=new Set(A.feat||[]);f.has(i)?f.delete(i):f.add(i);A.feat=[...f].sort((x,y)=>x-y);b.setAttribute('aria-checked',f.has(i));upd();return}
+ const g=b.closest('[role=radiogroup]');
+ if(g&&b.dataset.v!=null){A[g.closest('.q').dataset.q]=+b.dataset.v;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',x===b));upd();return}
+ if(b.id==='go'){if(!req.every(done))return;b.disabled=true;b.textContent='جاري الحفظ…';
+  const tx=k=>(A[k]||'').trim().slice(0,600);
+  const rec={prob:tx('prob'),feat:(A.feat||[]).map(i=>FEAT[i]).join('\n'),miss:tx('miss'),self:SELF[A.self],edit:EDIT[A.edit],worry:tx('worry')};
+  fetch(URL_SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec)})
+   .then(()=>{sent=true;try{localStorage.setItem(KEY,'1')}catch(e){}render();scrollTo(0,0)})
+   .catch(()=>{b.disabled=false;b.textContent='حفظ إجاباتي';$('nt').textContent='الحفظ ما نجحش. اتأكد إن النت شغال وجرب تاني.'})}
+});
+$('view').addEventListener('input',e=>{const k=e.target.dataset.t;if(k){A[k]=e.target.value;upd()}});
+render();
+}
+</script>
+</body>
+</html>
